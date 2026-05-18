@@ -16,14 +16,14 @@ public class EmailSender {
 
 	public static void main(String[] args) {
 
-		final String senderEmail = "taining.muskaan@hotmail.com";
+		final String senderEmail = "training.muskaan@hotmail.com";
 		final String appPassword = "HowAbout131!";
 		final String recipientEmail = "training.muskaan@hotmail.com";
 
 		// SMTP Server Properties
 		Properties prop = new Properties();
 		prop.put("mail.smtp.auth", "true");
-		prop.put("mail.smtp.host", "smtp.hotmail.com");
+		prop.put("mail.smtp.host", "smtp-mail.outlook.com");
 		prop.put("mail.smtp.starttls.enable", "true");
 		prop.put("mail.smtp.port", "587");
 

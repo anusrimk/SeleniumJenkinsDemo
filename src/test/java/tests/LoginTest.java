@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import pages.LoginPage;
@@ -21,7 +22,7 @@ public class LoginTest extends BaseTest {
 	@DataProvider(name="LoginData")
 	public Object[][] getLoginData() throws IOException{
 		
-		String filePath = System.getProperty("user.dir")+"/testdata/TestData.xls";
+		String filePath = System.getProperty("user.dir")+"/testdata/TestData.xlsx";
 		ExcelUtils.loadExcel(filePath, "Sheet1");
 		int rowCount = ExcelUtils.getRowCount();
 		Object[][] data = new Object[rowCount-1][2];
@@ -48,13 +49,18 @@ public class LoginTest extends BaseTest {
 	
 	
 
-//	@Test(dataProvider = "LoginData2")
-//	@Test
-//	@Parameters({"username","password"})
-	@Test
-	public void testValidLogin() {
+	@Test(dataProvider = "LoginData")
+
+	//@Parameters({"username","password"})
+	//@Test
+	public void testValidLogin(String username,String password) {
 
 		Log.info("Starting login test...");
+
+		Log.info("Starting login test...a");
+
+		Log.info("Starting login test...b");
+
 		test = ExtentReportManager.createTest("Login Test - ");
 
 		test.info("Navigating to URL");
@@ -62,13 +68,13 @@ public class LoginTest extends BaseTest {
 
 		Log.info("Adding credentials");
 		test.info("Adding Credentails");
-		loginPage.enterUsername("admin@yourstore.com");
-		loginPage.enterPassword("admin");
+		//loginPage.enterUsername("admin@yourstore.com");
+		//loginPage.enterPassword("admin");
 
 
 
-//		loginPage.enterUsername(username);
-//		loginPage.enterPassword(password);
+	loginPage.enterUsername(username);
+	loginPage.enterPassword(password);
 		test.info("Clicking on Login button");
 		loginPage.clickLogin();
 
